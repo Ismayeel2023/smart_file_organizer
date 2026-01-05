@@ -1,0 +1,19 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Python / Node / etc
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# OS
+.env
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Others you don’t want
+*.tmp
