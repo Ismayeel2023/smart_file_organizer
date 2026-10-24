@@ -1,76 +1,50 @@
-**Smart File Organizer**
+# Smart File Organizer
 
-A simple Python script to automatically organize files in a directory into categorized subfolders based on file extensions.
+A small Python utility that cleans up a cluttered folder by moving every file into a category subfolder based on its extension.
 
+## Features
 
+- Sorts files into **Images, Videos, Documents, Audio, Archives**, and **Others** for anything unrecognised
+- Creates the category folders automatically
+- Leaves existing subfolders untouched
+- Categories and extensions are easy to change in `config.py`
+- No dependencies: uses only Python's standard library (`os`, `shutil`)
 
-**Features**
+## Project structure
 
-Organizes files into predefined categories: Images, Videos, Documents, Audio, Archives, and Others.
+| File | Purpose |
+|------|---------|
+| `organizer.py` | Main script: scans the folder and moves each file |
+| `config.py` | File categories and their extensions |
+| `utils.py` | Helpers for creating folders and reading extensions |
 
-Customizable file type mappings in config.py.
+## Usage
 
-Creates category folders if they don't exist.
+Requires Python 3.
 
-Moves files to appropriate folders based on extensions.
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/Ismayeel2023/smart_file_organizer.git
+   cd smart_file_organizer
+   ```
+2. Open `organizer.py` and set the folder you want to organise:
+   ```python
+   TARGET_FOLDER = r"D:\Downloads"
+   ```
+3. Run it:
+   ```bash
+   python organizer.py
+   ```
 
+## Customising categories
 
+Add or edit categories in `config.py`:
 
-**Installation**
-
-1. Clone the repository:
-
-git clone https://github.com/yourusername/smart\_file\_organizer.git
-
-cd smart\_file\_organizer
-
-
-
-2\. Ensure you have Python installed (version 3.x recommended).
-
-3\. No additional dependencies required (uses built-in os and shutil modules).
-
-
-
-Usage
-
-Edit organizer.py to set your target folder:
-
-TARGET\_FOLDER = r"D:\\Your\\Target\\Folder"
-
-
-
-Run the script:
-
-python organizer.py
-
-
-
-The script will organize all files in the specified directory into subfolders.
-
-
-
-**Configuration**
-
-Modify config.py to add or change file categories and extensions:
-
-FILE\_TYPES = {
-
-&nbsp;   "YourCategory": \[".ext1", ".ext2"],
-
-&nbsp;   # ...
-
+```python
+FILE_TYPES = {
+    "Images": [".jpg", ".png", ".webp"],
+    "Code":   [".py", ".js", ".java"],
 }
+```
 
-
-
-**Contributing**
-
-Feel free to submit issues or pull requests.
-
-
-
-**License**
-
-This project is open source. Use at your own risk.
-
+Files are **moved**, not copied, so try it on a test folder first.
